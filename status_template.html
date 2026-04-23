@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcaina Status</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Magic runes background effect */
+        .runes-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.15;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(138, 43, 226, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(0, 255, 255, 0.2) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .status-card {
+            background: rgba(20, 10, 30, 0.85);
+            border: 2px solid #8a2be2;
+            border-radius: 15px;
+            padding: 30px;
+            width: 85%;
+            height: 80%;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.6), inset 0 0 20px rgba(138, 43, 226, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+        }
+
+        .header .subtitle {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 16px;
+            color: #b19cd9;
+            margin-top: 5px;
+        }
+
+        .content {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .left-col,
+        .right-col {
+            flex: 1;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #483d8b;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: #00ffff;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8a2be2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .level-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .level-box .stat-value {
+            font-size: 64px;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            margin: 10px 0;
+        }
+
+        .exp-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #2a2a2a;
+            border-radius: 6px;
+            border: 1px solid #483d8b;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .exp-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #8a2be2, #00ffff);
+
+            width: {
+                    {
+                    EXP_PERCENTAGE
+                }
+            }
+
+            %;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .exp-text {
+            text-align: right;
+            font-size: 12px;
+            margin-top: 5px;
+            color: #00ffff;
+        }
+
+        /* Decorative Magic Circles */
+        .magic-circle-1,
+        .magic-circle-2 {
+            position: absolute;
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .magic-circle-1 {
+            width: 200px;
+            height: 200px;
+            top: -50px;
+            right: -50px;
+        }
+
+        .magic-circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: -30px;
+            left: -30px;
+            border: 2px dotted rgba(138, 43, 226, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="runes-bg"></div>
+    <div class="magic-circle-1"></div>
+    <div class="magic-circle-2"></div>
+
+    <div class="status-card">
+        <div class="header">
+            <h1>Arcaina System</h1>
+            <div class="subtitle">Master Status Window</div>
+        </div>
+
+        <div class="content">
+            <div class="left-col">
+                <div class="stat-box level-box">
+                    <div class="stat-label">Current Level</div>
+                    <div class="stat-value">{{LEVEL}}</div>
+                    <div class="stat-label">Max 100</div>
+                </div>
+            </div>
+
+            <div class="right-col" style="padding-left: 20px;">
+                <div class="stat-box">
+                    <div class="stat-label">Login Streak</div>
+                    <div class="stat-value">{{STREAK}} Days</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Logins</div>
+                    <div class="stat-value">{{TOTAL_LOGINS}}</div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="stat-label">Experience Points (EXP)</div>
+            <div class="exp-bar-container">
+                <div class="exp-bar"></div>
+            </div>
+            <div class="exp-text">{{CURRENT_EXP}} / {{NEXT_LEVEL_EXP}} EXP</div>
+        </div>
+    </div>
+</body>
+
+</html>

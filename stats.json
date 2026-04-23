@@ -1,0 +1,26 @@
+{
+    "user_stats": {
+        "exp": 1,
+        "level": 0,
+        "total_logins": 1,
+        "last_login": "2026-04-18T04:15:00+07:00",
+        "streak": 1,
+        "current_week_start": "2026-04-13",
+        "days_logged_this_week": 1,
+        "weekly_absences": 0,
+        "rest_day_active": false,
+        "start_date": "2026-04-17T21:29:11.293542",
+        "current_time_wib": "04:15:00",
+        "last_proactive_scold": "2026-04-23"
+    },
+    "history": [
+        {
+            "timestamp": "2026-04-17T21:29:19.515703",
+            "type": "login",
+            "exp_gained": 1,
+            "metadata": {
+                "time": "04:15"
+            }
+        }
+    ]
+}
